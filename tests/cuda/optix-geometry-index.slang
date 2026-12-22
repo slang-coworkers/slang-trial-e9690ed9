@@ -14,6 +14,11 @@ struct AnyHitPayload
     uint geometryIndex;
 };
 
+struct ProceduralAttributes
+{
+    float value;
+};
+
 [shader("closesthit")]
 void closestHitShader(inout Payload payload, BuiltInTriangleIntersectionAttributes attributes)
 {
@@ -24,4 +29,12 @@ void closestHitShader(inout Payload payload, BuiltInTriangleIntersectionAttribut
 void anyHitShader(inout AnyHitPayload payload, BuiltInTriangleIntersectionAttributes attributes)
 {
     payload.geometryIndex = GeometryIndex();
+}
+
+[shader("intersection")]
+void intersectionShader()
+{
+    ProceduralAttributes attrs;
+    attrs.value = 0.0f;
+    ReportHit(0.5f, GeometryIndex(), attrs);
 }
